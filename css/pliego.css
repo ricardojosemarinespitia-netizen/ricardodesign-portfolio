@@ -19,7 +19,7 @@
 .pliego--v2 .pliego__lede{grid-column:1/span 7;font-size:var(--t-md);line-height:1.5;max-width:52ch;color:var(--pl-tinta);margin:0}
 .pliego--v2 .pliego__cab{position:relative}
 /* rd: pieza editorial anclada al borde derecho de la cabecera, al pie de la lede; fuera del flujo (no cambia la altura) */
-.pliego--v2 .pliego__sello{position:absolute;right:0;bottom:0;width:var(--rd-w,clamp(240px,27vw,400px));margin:0;perspective:900px;pointer-events:none}
+.pliego--v2 .pliego__sello{position:absolute;right:0;bottom:0;width:var(--rd-w,clamp(112px,11vw,168px));margin:0;perspective:900px;pointer-events:none}
 .pliego__rd{position:relative;isolation:isolate}
 .pliego__rd picture{display:block;transform:rotateX(calc(var(--rd-rx,0deg) + var(--rd-sy,0deg))) rotateY(var(--rd-ry,0deg));transition:transform .9s var(--ease-casa);transform-origin:50% 92%}
 .pliego__rd-img{width:100%;height:auto;display:block}
@@ -32,7 +32,6 @@
 .pliego--v2 .clausula:last-child{padding-right:0}
 .pliego--v2 .clausula:after{top:0;background:var(--pl-tinta);height:2px}
 .clausula__cab{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s-3)}
-.clausula__n{font:600 var(--t-xs)/1 var(--f-texto);letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--pl-tinta);padding-top:var(--s-1)}
 .pliego--v2 .clausula h3{font:600 var(--t-md)/1.1 var(--f-display);letter-spacing:-.015em;margin:0 0 var(--s-2);color:var(--pl-tinta)}
 .pliego--v2 .clausula p{font-size:var(--t-sm);line-height:1.55;color:var(--pl-tinta-2);margin:0;max-width:30ch}
 .pliego--v2 .cifra{font-weight:800;font-size:1.2em;line-height:1;letter-spacing:-.02em;color:var(--pl-tinta);background:linear-gradient(var(--pl-tinta),var(--pl-tinta)) 0 100%/100% 2px no-repeat;padding:0 .06em .04em}
@@ -72,14 +71,14 @@
  .pliego--v2 .rentables h3{grid-column:1/span 6}
  .pliego--v2 .rentables p{grid-column:7/-1}
  .pliego--v2 .pliego__lede{grid-column:1/span 10}
- .pliego--v2{--rd-w:clamp(130px,19vw,170px)}
+ .pliego--v2{--rd-w:clamp(96px,12vw,128px)}
  .pliego--v2 .pliego__sello{top:var(--s-8);bottom:auto}
 }
 @media(max-width:760px){
  .pliego--v2{--pl-ico:80px;padding-block:clamp(56px,30.3vw - 36.5px,96px)}
  .pliego--v2 .pliego__cab{grid-template-columns:minmax(0,1fr)}
  /* rd en móvil: sello centrado como cabecera de la sección, en el flujo (antes display:none). +~210 px de alto como máximo; el lienzo desborda 10 % a cada lado sin generar scroll horizontal */
- .pliego--v2{--rd-w:clamp(168px,52vw,208px)}
+ .pliego--v2{--rd-w:clamp(88px,27vw,112px)}
  .pliego--v2 .pliego__sello{display:block;position:relative;top:auto;right:auto;bottom:auto;order:-1;grid-column:1;justify-self:center;width:var(--rd-w);margin:0 0 var(--s-4)}
  .pliego--v2 .pliego__sello .sello--rd{width:100%}
  .pliego--v2 h2,.pliego--v2 .pliego__lede{grid-column:1}
@@ -99,7 +98,7 @@
 @media(min-width:1024px) and (max-width:1279px){.pliego--v2{padding-block:72px}}
 @media(min-width:761px) and (max-width:1599px){.clausula__cab{margin-bottom:0}}
 @media(min-width:1600px){.pliego--v2{padding-block:82px}}
-@media(min-width:1600px){.pliego--v2{--rd-w:320px}}
+@media(min-width:1600px){.pliego--v2{--rd-w:168px}}
 .g3d--24 .g3d__c{background-size:600% 400%}
 .g3d--24:after{display:none}
 .g3d--gira.g3d--24 .g3d__c{animation-name:g3d-x24,g3d-y24,g3d-fo;animation-timing-function:steps(6),steps(4),linear}

@@ -55,10 +55,12 @@
   --mac-ox:968.89; --mac-oy:1001.03;/* punto principal (perspective-origin) */
   --mac-x:233.89; --mac-y:65.43;   /* esquina sup. izq. del plano de pantalla */
   --mac-pw:1470; --mac-ph:956;     /* plano de pantalla 1470 x 956 pt (2560 x 1664, 1,538:1) */
-  --mac-r:23;                      /* radio de las esquinas superiores de la pantalla */
+  --mac-r:18;                      /* radio de las esquinas superiores de la pantalla */
   --mac-rot:-7deg;                 /* inclinación de la tapa vista desde la cámara */
   --pt:calc(100cqw / var(--mac-W));
   position:absolute;inset:0}
+.mac-marco__sombra,.mac-marco__sombra img,.mac-marco__vidrio,.mac-marco__vidrio img{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;pointer-events:none}
+.mac-marco__vidrio{opacity:.6}
 .mac-marco__foto,.mac-marco__foto img{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%}
 .mac-marco__lienzo{position:absolute;inset:0;pointer-events:none;
   perspective:calc(var(--pt) * var(--mac-d));
@@ -156,6 +158,10 @@ html.casos-anima .caso--web>a:focus-visible .mac-marco__captura{animation-play-s
 .cel-marco--atras .cel-luz{-webkit-mask:url(../assets/casos/celular-atras-560.webp) center / 100% 100% no-repeat;mask:url(../assets/casos/celular-atras-560.webp) center / 100% 100% no-repeat}
 .cel-marco--frente .cel-luz{-webkit-mask:url(../assets/casos/celular-frente-560.webp) center / 100% 100% no-repeat;mask:url(../assets/casos/celular-frente-560.webp) center / 100% 100% no-repeat}
 .cel-estatico{display:none}
+/* captura real de una página en el marco de celular (BELLA by Isabella): sin interfaz de Instagram, solo hora y batería */
+.cel-pant--sitio{background:#161616;color:#fafafa}
+.cel-pant--sitio .cel-full{inset:62em 0 0;block-size:calc(100% - 62em);object-position:50% 0}
+.cel-pant--sitio .cel-est{color:#fafafa}
 
 /* entrada coreografiada (solo con la tarjeta en pantalla): la sombra se asienta, el del frente sube y se endereza,
    el de atrás llega girando desde la izquierda; luego la historia avanza y el anuncio recibe un "me gusta". Solo transform/opacity. */
@@ -196,7 +202,7 @@ html.casos-quieto .mac-marco__captura{animation:none!important;transform:none}
 html.casos-quieto .caso__escena{transform:none}
 
 /* ---- Alto de la sección: igual al de la v1 (landing corta) ---- */
-#casos{padding-block:clamp(var(--s-8), 4.5vw, var(--s-16))}
+#casos{padding-block:clamp(var(--s-12), 7vw, var(--s-24))}
 #casos .sec__cab{margin-bottom:var(--s-6)}
 .casos__pista{padding-top:0}
 .casos__pista>.caso>a{gap:2px}
@@ -206,3 +212,8 @@ html.casos-quieto .caso__escena{transform:none}
   #casos .sec__cab{grid-template-columns:1fr;gap:var(--s-3)}
   .casos__cab-der{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:var(--s-8)}
 }
+/* única sección de clientes: Matriz de Vida va en una línea, sin logo */
+.casos__otros{margin:var(--s-6) 0 0;border-top:1px solid var(--c-linea);padding-top:var(--s-5)}
+.casos__otros-t{margin:0;color:var(--texto-2)}
+.casos__logos{list-style:none;margin:var(--s-4) 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-6) clamp(var(--s-12),7vw,var(--s-24))}
+.casos__logos img{display:block;height:clamp(40px,4vw,56px);width:auto;max-width:100%}

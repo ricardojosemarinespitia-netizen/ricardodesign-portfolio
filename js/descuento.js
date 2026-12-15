@@ -62,14 +62,15 @@
   if(!meta||!tarj||!document.body)return;
   var d=document,w=d.createElement('div');
   w.className='dflo';
-  w.innerHTML='<div class="dflo__in"><a class="dflo__a" href="#descuento" aria-label="Inscríbete y obtén 10 % de descuento. Ir al formulario"><span>Inscríbete:</span><b>10&nbsp;% de descuento</b></a>'+
+  w.innerHTML='<div class="dflo__in"><a class="dflo__a" href="#descuento" aria-label="Empieza con 10 % de descuento. Ir al formulario"><span>Empieza con</span><b>10&nbsp;% de descuento</b></a>'+
     '<button type="button" class="dflo__x" aria-label="Cerrar aviso de descuento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   d.body.appendChild(w);
   var listo=false,pasado=false,enMeta=false,menu=false,cerrado=false;
-  /* 'pasado': no sale sobre el primer pliegue (ahí están los controles del carrusel del hero) */
+  /* 'pasado': no sale hasta dejar atrás la sección Trabajos (#casos, la segunda de la página); así no compite con el inicio ni con los trabajos */
   function pintar(){var v=listo&&pasado&&!enMeta&&!menu&&!cerrado;w.classList.toggle('dflo--ver',v);d.documentElement.classList.toggle('dflo-on',v)}  /* dflo-on: en móvil el botón de WhatsApp se apila encima */
   setTimeout(function(){listo=true;pintar()},6000);
-  function medir(){var p=scrollY>innerHeight*.3;if(!listo&&scrollY>innerHeight*1.1)listo=true;if(p!==pasado||listo)pasado=p;pintar()}
+  var trab=d.getElementById('casos');
+  function medir(){var p=trab?trab.getBoundingClientRect().bottom<innerHeight*.5:scrollY>innerHeight*.3;if(!listo&&scrollY>innerHeight*1.1)listo=true;if(p!==pasado||listo)pasado=p;pintar()}
   addEventListener('scroll',medir,{passive:true});medir();
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){enMeta=es[es.length-1].isIntersecting;pintar()},{threshold:0}).observe(meta);
@@ -84,34 +85,22 @@
   });
 })();
 
-/* ===== Botón flotante de WhatsApp (.wflo; el <a> ya está en index.html con data-wa, oculto con [hidden]) =====
-   Aparece a los ~3 s o al primer scroll. Se oculta con el menú abierto, sobre #contacto (que ya trae su CTA y la tarjeta), cuando un control ajeno (WhatsApp, carruseles) o el pie
-   pasan por su esquina (132 px) o su franja (120 px), y sobre los planes (CSS, html.planes-vista). Posición: css/descuento.css. */
+/* ===== Botón flotante de WhatsApp (.wflo) — REGLA DE RICARDO (2026-12-15): nunca desaparece =====
+   El <a> está en index.html y siempre es visible (css/descuento.css). Aquí solo se calcula cuánto sube (--wa-sube) cuando algo fijo
+   ocupa su esquina: píldora del descuento, aviso o panel de cookies. No volver a agregar condiciones que lo oculten. */
 (function(){
   var w=document.querySelector('.wflo');if(!w)return;
-  var d=document,t=false,sc=false,cierre=false,pie=false,menu=false,ya=false,cta=0;
-  function pintar(){
-    var v=(t||sc)&&!cierre&&!pie&&!menu&&!cta;
-    if(v&&!ya){ya=true;w.hidden=false;void w.offsetWidth}
-    w.classList.toggle('wflo--ver',v);
+  var d=document,h=d.documentElement,t1,t2;
+  function colocar(){
+    var alto=w.offsetHeight,izq=w.offsetLeft,abajo=w.offsetTop+alto,sube=0;
+    [].forEach.call(d.querySelectorAll('.dflo.dflo--ver .dflo__in,.ck.ck--ver,.ck-n.ck--ver,.ck-m.ck--ver .ck-m__c'),function(o){
+      var r=o.getBoundingClientRect();
+      if(r.height&&r.right>izq-8&&r.left<izq+alto+8&&r.bottom>abajo-alto)sube=Math.max(sube,abajo-r.top+10);
+    });
+    sube=Math.max(0,Math.min(sube,abajo-alto-8));
+    w.style.setProperty('--wa-sube',Math.round(sube)+'px');
   }
-  setTimeout(function(){t=true;pintar()},Math.max(0,3000-(window.performance?performance.now():0)));
-  function medir(){if(!sc&&scrollY>40){sc=true;pintar()}}
-  addEventListener('scroll',medir,{passive:true});medir();
-  if('IntersectionObserver' in window){
-    var c=d.getElementById('contacto'),p=d.querySelector('.pie');
-    if(c)new IntersectionObserver(function(es){cierre=es[es.length-1].isIntersecting;pintar()},{threshold:0}).observe(c);
-    if(p)new IntersectionObserver(function(es){pie=es[es.length-1].isIntersecting;pintar()},{threshold:0,rootMargin:'0px 0px -120px 0px'}).observe(p);
-    /* control ajeno (botones de WhatsApp, controles del carrusel del hero y de casos) que pasa por la esquina del flotante (132 × 120 px): el flotante sobra o estorba, se aparta */
-    var ctas=d.querySelectorAll('[data-wa]:not(.wflo),.hv-ficha button,.casos__btn'),io;
-    function armar(){
-      if(io)io.disconnect();cta=0;
-      io=new IntersectionObserver(function(es){es.forEach(function(e){cta+=e.isIntersecting?(e.target.__wf?0:1):(e.target.__wf?-1:0);e.target.__wf=e.isIntersecting});pintar()},{threshold:0,rootMargin:'-'+Math.max(0,innerHeight-132)+'px 0px 0px -'+Math.max(0,innerWidth-120)+'px'});
-      [].forEach.call(ctas,function(e){e.__wf=false;io.observe(e)});
-    }
-    if(ctas.length){armar();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(armar,250)})}
-  }
-  var panel=d.getElementById('panel'),bm=d.querySelector('.nav__menu');
-  function leerMenu(){menu=!!(panel&&panel.classList.contains('abierto'))||!!(bm&&bm.getAttribute('aria-expanded')==='true');pintar()}
-  if(panel&&window.MutationObserver){new MutationObserver(leerMenu).observe(panel,{attributes:true,attributeFilter:['class']});leerMenu()}
+  function pedir(){clearTimeout(t1);clearTimeout(t2);t1=setTimeout(colocar,30);t2=setTimeout(colocar,700)}  /* la segunda medida, cuando terminó la entrada del aviso */
+  if(window.MutationObserver)new MutationObserver(pedir).observe(h,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',pedir);d.addEventListener('click',pedir);pedir();
 })();

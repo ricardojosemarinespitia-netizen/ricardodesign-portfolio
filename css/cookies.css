@@ -56,8 +56,8 @@
   opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity var(--k-e) var(--k-c),transform var(--k-e) var(--k-c),visibility 0s linear var(--k-e)}
 .ck-n.ck--ver{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 
-/* ---------- Convivencia con los flotantes del home: mientras haya aviso, panel o confirmación, WhatsApp y la píldora del descuento se apartan ---------- */
-html.ck-on .wflo.wflo--ver,html.ck-on .dflo.dflo--ver{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+/* ---------- Convivencia con los flotantes del home: mientras haya aviso, panel o confirmación, la píldora del descuento se aparta; WhatsApp nunca se oculta, solo sube (js/descuento.js) ---------- */
+html.ck-on .dflo.dflo--ver{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
 
 /* ---------- Móvil: hoja baja a todo el ancho ---------- */
 @media (max-width:639px){

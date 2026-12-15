@@ -19,7 +19,7 @@
 
 /* Rótulos sobre la escena: abajo a la izquierda (mesa / zona baja), nunca sobre la pantalla del equipo */
 .sv-rot{position:absolute;left:clamp(var(--s-2),2.4%,var(--s-6));bottom:clamp(var(--s-2),3.4%,var(--s-6));z-index:2;display:grid;justify-items:start;pointer-events:none;max-width:min(62%,30rem)}
-.sv-rot span{grid-area:1/1;display:inline-flex;align-items:center;gap:var(--s-2);padding:.5em .95em .5em .8em;border-radius:999px;background:var(--bg);border:1px solid var(--sv-linea);box-shadow:var(--sombra-baja);font:500 clamp(.75rem,.5rem + .75vw,var(--t-base))/1.25 var(--f-texto);color:var(--sv-tinta);letter-spacing:.005em;opacity:0;transform:translateY(8px);transition:opacity var(--d-ui) var(--ease-casa),transform var(--d-ui) var(--ease-casa)}
+.sv-rot span{grid-area:1/1;display:inline-flex;align-items:center;gap:var(--s-2);padding:.5em .95em .5em .8em;border-radius:18px;background:var(--bg);border:1px solid var(--sv-linea);box-shadow:var(--sombra-baja);font:500 clamp(.75rem,.5rem + .75vw,var(--t-base))/1.25 var(--f-texto);color:var(--sv-tinta);letter-spacing:.005em;opacity:0;transform:translateY(8px);transition:opacity var(--d-ui) var(--ease-casa),transform var(--d-ui) var(--ease-casa)}
 @supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sv-rot span{background:var(--sv-vidrio);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}}
 .sv-rot span:before{content:"";flex:none;width:5px;height:5px;background:var(--acento-fino);transform:rotate(45deg)}
 .sv-rot span.on{opacity:1;transform:none}
@@ -32,7 +32,6 @@
 /* Selector: cuatro oficios debajo del video */
 .sv-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--s-6)}
 .sv-fila{position:relative;display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4) 0 var(--s-2);border-top:1px solid var(--sv-linea);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sv-num{font:500 var(--t-xs)/1 var(--f-texto);letter-spacing:.12em;color:var(--sv-gris);font-variant-numeric:tabular-nums}
 .sv-cab{display:contents}
 .sv-fila h3{order:1;font:500 var(--t-md)/1.15 var(--f-display);letter-spacing:-.02em;margin:0;color:var(--sv-gris);transition:color var(--d-ui) var(--ease-casa)}
 .sv-fila h3 a{text-decoration:none;color:inherit}
@@ -44,7 +43,7 @@
 /* Con JS los puntos viven sobre el video; quedan para lectores de pantalla */
 .sv-grid.sv-js .sv-fila ul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sv-prog{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--sv-tinta);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-.sv-fila.es-activa .sv-num,.sv-fila.es-activa h3,.sv-fila.es-activa>p{color:var(--sv-tinta)}
+.sv-fila.es-activa h3,.sv-fila.es-activa>p{color:var(--sv-tinta)}
 .sv-fila.es-activa .enlace{opacity:1}
 .sv-grid:not(.sv-mov) .sv-fila.es-activa .sv-prog{transform:scaleX(1)}
 @media(hover:hover) and (pointer:fine){.sv-fila:hover h3{color:var(--sv-tinta)}.sv-fila:hover .enlace{opacity:1}}
@@ -52,14 +51,12 @@
 @media(max-width:1023px){.sv-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){
   .sv-lista{grid-template-columns:minmax(0,1fr)}
-  .sv-fila{display:grid;grid-template-columns:2.25rem minmax(0,1fr);column-gap:var(--s-2);row-gap:var(--s-1);padding:var(--s-3) 0}
-  .sv-num{grid-row:1;padding-top:.5em}
-  .sv-fila h3,.sv-fila>p,.sv-fila .enlace,.sv-fila ul{grid-column:2}
+  .sv-fila{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--s-1);padding:var(--s-3) 0 var(--s-3) var(--s-4)}
   .sv-fila .enlace{opacity:1;min-height:var(--toque);font-size:var(--t-sm)}
   .sv-fila>p{font-size:var(--t-sm)}
-  .sv-fila.es-activa:after{content:"";position:absolute;left:calc(var(--s-2) * -1);top:var(--s-3);height:1.6em;width:2px;background:var(--sv-tinta)}
+  .sv-fila.es-activa:after{content:"";position:absolute;left:0;top:var(--s-3);height:1.6em;width:2px;background:var(--sv-tinta)}
   .sv-rot{max-width:calc(100% - var(--s-4))}
-  .sv-rot span{white-space:nowrap;font-size:.75rem;padding:.42em .8em .42em .7em}
+  .sv-rot span{font-size:.75rem;padding:.42em .8em .42em .7em;border-radius:14px;line-height:1.25}
   /* video pegado arriba mientras eliges (no en WebView ni horizontal) */
   .sv-escenario{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(var(--nav-h) + var(--s-2)) 0 var(--s-2);margin-top:calc((var(--nav-h) + var(--s-2)) * -1)}
 }
