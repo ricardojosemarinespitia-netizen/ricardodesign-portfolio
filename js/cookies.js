@@ -166,7 +166,12 @@
     var t = e.target.closest && e.target.closest('[data-config-cookies]');
     if (t) { e.preventDefault(); panel(t); }
   });
-  
+  /* Venta = contacto por WhatsApp: cada clic en un enlace de WhatsApp envía «Contact» al píxel (solo si ya aceptó publicidad) */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+    if (a && w.fbq && cargado.m) { try { w.fbq('track', 'Contact'); } catch (x) {} }
+  }, true);
+
   if (RD_IDS.ga4) { w.dataLayer = w.dataLayer || []; gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
   var c0 = leer();
   if (c0) aplicar(c0); else aviso();
