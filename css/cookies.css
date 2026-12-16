@@ -18,6 +18,9 @@
 .ck__t{flex:1 1 auto;margin:0;max-width:60ch}
 .ck__t a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ck__b{flex:none;display:flex;align-items:center;gap:8px}
+/* Computador: tarjeta compacta abajo a la izquierda (texto corto + un botón), no barra ancha */
+@media (min-width:640px){.ck{right:auto;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);max-width:440px;margin-inline:0;gap:16px;padding:12px 12px 12px 18px}
+  .ck__t{max-width:none}}
 
 /* Botones: Aceptar y Rechazar pesan lo mismo (mismo tamaño y borde); Configurar es secundario */
 .ck__btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 20px;margin:0;border:1px solid var(--k-t);border-radius:var(--r-1,2px);
