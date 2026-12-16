@@ -25,36 +25,29 @@
     var n = g.getAttribute('data-g3d'), im = new Image();
     im.className = 'g3d__foto'; im.alt = ''; im.decoding = 'async'; im.width = im.height = 240;
     im.onload = function () { g.classList.add('g3d--vivo'); if (window.RDCAP) RDCAP.estado('iconos', 'foto'); };
-    im.src = 'assets/web/garantia3d/v2/' + n + (window.G3D_AVIF === false ? '.webp' : '.avif');
+    im.src = 'assets/web/garantia3d/' + n + '-320' + (window.G3D_AVIF === false ? '.webp' : '.avif');
     im.onerror = function () { if (/avif$/.test(im.src)) im.src = im.src.replace(/avif$/, 'webp'); else if (/webp$/.test(im.src)) im.src = im.src.replace(/webp$/, 'png'); else if (window.RDCAP) RDCAP.estado('iconos', 'svg (falló la foto)'); };
     g.insertBefore(im, g.firstChild);
   }
   function armar() {
     if (G) return;
-    G = (!fijo && window.G3D) ? window.G3D(icos, { scroll: function (it) {
-      var r = it.el.getBoundingClientRect(); return ((r.top + r.height / 2) / (innerHeight || 1) - .5) * .22;
-    } }) : { ok: false };
-    if (!G.ok) { icos.forEach(foto); return; }
-    icos.forEach(function (g) { g.classList.add('g3d--vivo', 'g3d--rt'); });
-    if (window.RDCAP) RDCAP.estado('iconos', 'webgl');
-    var vis = 0, fn = function (ms) { G.cuadro(ms); };
-    var tk = window.RDFX && RDFX.tick, propio = 0;
-    function arr() { if (tk) tk.add(fn); else if (!propio) { propio = 1; (function l(ms) { if (!propio) return; fn(ms); requestAnimationFrame(l); })(performance.now()); } }
-    function par() { if (tk) tk.remove(fn); else propio = 0; }
+    G = { ok: false };
+    if (fijo) { icos.forEach(foto); return; }
+    /* objetos reales de Blender (pieza 4): hoja de giro 12x6 de 72 cuadros por objeto; dos capas con fundido (CSS ya definido en pliego.css) */
+    var av = window.G3D_AVIF !== false;
+    icos.forEach(function (g, i) {
+      var n = g.getAttribute('data-g3d'), giro = document.createElement('span'), a = document.createElement('span'), b = document.createElement('span');
+      giro.className = 'g3d__giro'; a.className = b.className = 'g3d__c';
+      a.style.backgroundImage = b.style.backgroundImage = 'url(assets/web/garantia3d/' + n + '-gira72' + (av ? '.avif' : '.webp') + ')';
+      giro.appendChild(a); giro.appendChild(b); g.insertBefore(giro, g.firstChild);
+      g.style.setProperty('--g3d-d', (-i * 1.9).toFixed(1) + 's');
+      g.classList.add('g3d--vivo', 'g3d--gira');
+    });
     var vista = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { G.ver(e.target, e.isIntersecting); vis += e.isIntersecting ? 1 : -1; });
-      vis = Math.max(0, vis); if (vis) arr(); else par();
+      es.forEach(function (e) { e.target.classList.toggle('g3d--en', e.isIntersecting); });
     }, { rootMargin: '60px 0px' });
     icos.forEach(function (g) { vista.observe(g); });
-    var rs = 0; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(G.medir, 150); });
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      var lista = sec.querySelector('.clausulas'), pend = 0, px = 0, py = 0;
-      lista.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!pend) { pend = 1; requestAnimationFrame(function () {
-        pend = 0; icos.forEach(function (g) { var r = g.getBoundingClientRect();
-          G.inclinar(g, cl((py - r.top - r.height / 2) / 300) * .22, cl((px - r.left - r.width / 2) / 420) * .38); });
-      }); } });
-      lista.addEventListener('pointerleave', function () { icos.forEach(function (g) { G.inclinar(g, 0, 0); }); });
-    }
+    if (window.RDCAP) RDCAP.estado('iconos', 'hoja de giro (Blender)');
   }
   function cl(x) { return Math.max(-1, Math.min(1, x)); }
   if (icos.length && sec.querySelector('[data-g3d-on]') && 'IntersectionObserver' in window) {

@@ -23,7 +23,7 @@
     e._v=v;e.insertBefore(v,rot);
   });
 
-  function fuentes(e){var v=e&&e._v;if(!v||v._ok)return;v._ok=1;[['mp4','video/mp4'],['webm','video/webm']].forEach(function(t){var s=document.createElement('source');s.src=B+e.getAttribute('data-n')+'.'+t[0]+'?v=3';s.type=t[1];v.appendChild(s)});v.load()}
+  function fuentes(e){var v=e&&e._v;if(!v||v._ok)return;v._ok=1;[['mp4','video/mp4'],['webm','video/webm']].forEach(function(t){var s=document.createElement('source');s.src=B+e.getAttribute('data-n')+(matchMedia('(max-width:767px)').matches?'-720':'')+'.'+t[0]+'?v=4';s.type=t[1];v.appendChild(s)});v.load()}
   function sig(i){return (i+1)%E.length}
 
   /* un solo rAF, vivo solo mientras el video activo está en pantalla y sonando */

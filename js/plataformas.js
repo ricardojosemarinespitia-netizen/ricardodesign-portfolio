@@ -297,7 +297,7 @@
     /* color de sombra de la casa */
     try{var tmp=document.createElement('i');tmp.style.color=getComputedStyle(sec).getPropertyValue('--pl-sombra')||'';tmp.style.display='none';sec.appendChild(tmp);var m=getComputedStyle(tmp).color.match(/[\d.]+/g);sec.removeChild(tmp);if(m&&m.length>=3)sombraRGB=(+m[0]|0)+','+(+m[1]|0)+','+(+m[2]|0)}catch(_){}
     var s=document.createElement('canvas');s.width=96;s.height=48;var g=s.getContext('2d'),gr=g.createRadialGradient(48,24,0,48,24,48);
-    gr.addColorStop(0,'rgba('+sombraRGB+',.9)');gr.addColorStop(0.45,'rgba('+sombraRGB+',.38)');gr.addColorStop(1,'rgba('+sombraRGB+',0)');
+    gr.addColorStop(0,'rgba('+sombraRGB+',.95)');gr.addColorStop(0.3,'rgba('+sombraRGB+',.6)');gr.addColorStop(0.62,'rgba('+sombraRGB+',.14)');gr.addColorStop(1,'rgba('+sombraRGB+',0)');
     g.setTransform(1,0,0,.5,0,12);g.fillStyle=gr;g.fillRect(0,-24,96,96);sombraSpr=s;
   }
   function dimensionarLienzos(){
@@ -308,7 +308,7 @@
   function sombras(x){
     var ord=orden.length?orden:fichas.map(function(_,i){return i});
     for(var k=0;k<ord.length;k++){var i=ord[k],b=B[i];if(!b||b.vis<=0.02)continue;
-      var piso=cy+(PISO+b.pos[2]*0.15)*S,h=cl((piso-b.py)/(1.7*S),0,1),w=FI*b.sc*(1.0+1.1*h),al=(0.27*(1-h)+0.03)*b.vis*(i===fij?0.9:1);
+      var piso=cy+(PISO+b.pos[2]*0.15)*S,h=cl((piso-b.py)/(1.7*S),0,1),w=FI*b.sc*(0.9+0.9*h),al=(0.42*(1-h)+0.03)*b.vis*(i===fij?0.9:1);
       x.globalAlpha=al;x.drawImage(sombraSpr,b.px-w*0.5,piso-w*0.25,w,w*0.5)}
     x.globalAlpha=1;
   }
