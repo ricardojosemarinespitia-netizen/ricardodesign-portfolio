@@ -12,7 +12,7 @@
        ga4     : ID de medición de Google Analytics 4, formato 'G-XXXXXXXXXX'.
        meta    : ID numérico del píxel de Meta, p. ej. '123456789012345'.
      Tras editar: node scripts/compat.mjs (regenera js/cookies.min.js) y publicar. */
-  var RD_IDS = { clarity: 'z0cdw5h42e', ga4: '', meta: '' };
+  var RD_IDS = { clarity: 'z0cdw5h42e', ga4: '', meta: '1670688547992777' };
   /* ===================================================================================== */
 
   var K = 'rd_consent', VIGENCIA = 365 * 864e5;
