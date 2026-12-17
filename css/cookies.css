@@ -64,9 +64,10 @@ html.ck-on .dflo.dflo--ver{opacity:0;visibility:hidden;pointer-events:none;trans
 
 /* ---------- Móvil: hoja baja a todo el ancho ---------- */
 @media (max-width:639px){
-  .ck{left:0;right:0;bottom:0;max-width:none;flex-direction:column;align-items:stretch;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));border-width:1px 0 0;border-radius:0}
-  .ck__t{max-width:none}
-  .ck__b{display:grid;grid-template-columns:1fr;gap:8px}
+  /* 17 dic: como el de felipevergel.com: tira baja que deja libre el botón flotante de WhatsApp */
+  .ck{left:max(10px,env(safe-area-inset-left,0px));right:84px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:none;gap:10px;padding:6px 6px 6px 12px}
+  .ck__t{flex:1 1 0;min-width:0;max-width:none;font-size:13px;line-height:1.25}
+  .ck__b .ck__btn{min-height:40px;padding:0 12px;font-size:13px}
   .ck__btn--l{grid-column:1/-1}
   .ck-m{align-items:flex-end;padding:0}
   .ck-m__c{max-width:none;max-height:92%;padding:20px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-width:1px 0 0;border-radius:0}
@@ -79,3 +80,6 @@ html.ck-on .dflo.dflo--ver{opacity:0;visibility:hidden;pointer-events:none;trans
 html.quieto .ck,html.quieto .ck-m,html.quieto .ck-n{transition-duration:.01ms;transition-delay:0s}
 @media (forced-colors:active){.ck,.ck-m__c{border:2px solid CanvasText}.ck-s input:checked{background:Highlight}}
 @media print{.ck,.ck-m,.ck-n{display:none!important}}
+
+/* pantallas cortas (visor de Instagram): arriba, bajo el menú, para no tapar ningún botón de la portada */
+@media (max-width:639px) and (max-height:720px){.ck{top:calc(env(safe-area-inset-top,0px) + 70px);bottom:auto;right:10px}}

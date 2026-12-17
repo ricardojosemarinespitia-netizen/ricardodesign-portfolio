@@ -107,8 +107,8 @@
   function aviso() {
     if (B) return;
     B = crear('ck',
-      '<p class="ck__t">' + (LIBRE ? 'Usamos cookies para medir nuestros anuncios.' : 'Usamos cookies para mejorar tu experiencia.') + ' <a href="/cookies/">Ver política</a></p>' +
-      '<div class="ck__b"><button type="button" class="ck__btn ck__btn--p" data-ck="a">Aceptar</button><button type="button" class="ck__btn" data-ck="r">Rechazar</button></div>',
+      '<p class="ck__t">Usamos cookies para mejorar tu experiencia.</p>' +
+      '<div class="ck__b"><button type="button" class="ck__btn ck__btn--p" data-ck="a">Aceptar</button></div>',
       { role: 'region', 'aria-label': 'Aviso de cookies' });
     B.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('[data-ck]'); a = a && a.getAttribute('data-ck');
