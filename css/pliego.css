@@ -99,6 +99,16 @@
 @media(min-width:761px) and (max-width:1599px){.clausula__cab{margin-bottom:0}}
 @media(min-width:1600px){.pliego--v2{padding-block:82px}}
 @media(min-width:1600px){.pliego--v2{--rd-w:168px}}
+/* 17 dic 2026 (orden de Ricardo): los íconos ya no giran 360° (de canto se veían como bloques negros). Se mecen de frente dentro
+   de UNA fila de la hoja 12x6 (72 cuadros de 5°): fila 0 (0°-55°) para plazos, reportes y ajustes; fila 5 (300°-355°, la de abajo)
+   para entregables. Ida y vuelta con step-end, más lento en los extremos (tiempos con coseno); una sola capa, sin fundido cruzado. */
+.g3d__c{background-position:0 var(--g3d-fila,0%)}
+.g3d[data-g3d="entregables"]{--g3d-fila:100%}
+.g3d__c+.g3d__c{display:none}
+.g3d--gira .g3d__c,.g3d--gira .g3d__c+.g3d__c{animation:g3d-mece var(--g3d-t,5.2s) step-end infinite;animation-delay:var(--g3d-d,0s);animation-play-state:paused;mix-blend-mode:normal}
+.g3d--gira.g3d--en .g3d__c{animation-play-state:running}
+html.quieto .g3d--gira .g3d__c{animation-duration:.01ms;animation-iteration-count:1}
+@keyframes g3d-mece{0%{background-position-x:0%}6.84%{background-position-x:9.091%}12.04%{background-position-x:18.18%}15.82%{background-position-x:27.27%}19.08%{background-position-x:36.36%}22.09%{background-position-x:45.45%}25%{background-position-x:54.55%}27.91%{background-position-x:63.64%}30.92%{background-position-x:72.73%}34.18%{background-position-x:81.82%}37.96%{background-position-x:90.91%}43.16%{background-position-x:100%}56.84%{background-position-x:90.91%}62.04%{background-position-x:81.82%}65.82%{background-position-x:72.73%}69.08%{background-position-x:63.64%}72.09%{background-position-x:54.55%}75%{background-position-x:45.45%}77.91%{background-position-x:36.36%}80.92%{background-position-x:27.27%}84.18%{background-position-x:18.18%}87.96%{background-position-x:9.091%}93.16%{background-position-x:0%}100%{background-position-x:0%}}
 .g3d--24 .g3d__c{background-size:600% 400%}
 .g3d--24:after{display:none}
 .g3d--gira.g3d--24 .g3d__c{animation-name:g3d-x24,g3d-y24,g3d-fo;animation-timing-function:steps(6),steps(4),linear}
@@ -118,3 +128,5 @@
 .rd-vivo .pliego__rd-lienzo{opacity:1}
 .rd-vivo picture{opacity:0;transition:opacity .6s var(--ease-casa)}
 .rd-vivo:after{left:calc(50% - 13% - 14% * var(--rd-sh,1));right:calc(50% - 13% - 14% * var(--rd-sh,1));bottom:6%;height:5%;opacity:calc(.55 + .45 * var(--rd-sh,1))}
+/* un poco más grandes en celular (antes 80 px) */
+@media(max-width:760px){.pliego--v2{--pl-ico:104px;--g3d-v:116px}}

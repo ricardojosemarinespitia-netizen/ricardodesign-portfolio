@@ -2,8 +2,9 @@
    Coreografía por scroll (scrub): 1) entra el papel (fondo fijo + rd), sin texto;
    2) el texto entra por grupos: kicker y su hilo, titular por líneas (máscara), lede, filete de las cláusulas que se dibuja,
       folios 01-04 con su objeto, "Campañas rentables." y letra chica.
-   Íconos: hoja de giro 12x6 (72 cuadros de 5°, 360°, sin sombra) de assets/web/garantia3d/<nombre>-gira72.(avif|webp), cargada al acercarse;
-   gira por CSS (steps) y se pausa fuera de pantalla. Reducido, ?estatico, WebView de Instagram/Facebook y ahorro de datos:
+   Íconos: hoja 12x6 (72 cuadros de 5°, sin sombra) de assets/web/garantia3d/<nombre>-gira72.(avif|webp), cargada al acercarse.
+   17 dic 2026: ya NO giran 360°; se mecen de frente dentro de una fila de la hoja (CSS g3d-mece en pliego.css: fila 0 para plazos,
+   reportes y ajustes; fila 5 para entregables) y se pausan fuera de pantalla. Reducido, ?estatico, WebView de Instagram/Facebook y ahorro de datos:
    primer cuadro de la misma hoja, quieto, sin animación. Si el archivo no existe, queda el SVG. Texto siempre en el DOM. */
 (function () {
   var sec = document.getElementById('garantia');
@@ -33,13 +34,13 @@
     if (G) return;
     G = { ok: false };
     if (fijo) { icos.forEach(foto); return; }
-    /* objetos reales de Blender (pieza 4): hoja de giro 12x6 de 72 cuadros por objeto; dos capas con fundido (CSS ya definido en pliego.css) */
+    /* objetos reales de Blender (pieza 4): hoja 12x6 de 72 cuadros por objeto; una sola capa que se mece en su fila (pliego.css) */
     var av = window.G3D_AVIF !== false;
     icos.forEach(function (g, i) {
-      var n = g.getAttribute('data-g3d'), giro = document.createElement('span'), a = document.createElement('span'), b = document.createElement('span');
-      giro.className = 'g3d__giro'; a.className = b.className = 'g3d__c';
-      a.style.backgroundImage = b.style.backgroundImage = 'url(assets/web/garantia3d/' + n + '-gira72' + (av ? '.avif' : '.webp') + ')';
-      giro.appendChild(a); giro.appendChild(b); g.insertBefore(giro, g.firstChild);
+      var n = g.getAttribute('data-g3d'), giro = document.createElement('span'), a = document.createElement('span');
+      giro.className = 'g3d__giro'; a.className = 'g3d__c';
+      a.style.backgroundImage = 'url(assets/web/garantia3d/' + n + '-gira72' + (av ? '.avif' : '.webp') + ')';
+      giro.appendChild(a); g.insertBefore(giro, g.firstChild);
       g.style.setProperty('--g3d-d', (-i * 1.9).toFixed(1) + 's');
       g.classList.add('g3d--vivo', 'g3d--gira');
     });
@@ -47,7 +48,7 @@
       es.forEach(function (e) { e.target.classList.toggle('g3d--en', e.isIntersecting); });
     }, { rootMargin: '60px 0px' });
     icos.forEach(function (g) { vista.observe(g); });
-    if (window.RDCAP) RDCAP.estado('iconos', 'hoja de giro (Blender)');
+    if (window.RDCAP) RDCAP.estado('iconos', 'hoja Blender, vaivén de frente');
   }
   function cl(x) { return Math.max(-1, Math.min(1, x)); }
   if (icos.length && sec.querySelector('[data-g3d-on]') && 'IntersectionObserver' in window) {

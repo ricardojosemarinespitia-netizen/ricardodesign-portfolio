@@ -49,6 +49,7 @@
   var root=document.documentElement;
   var sec=document.getElementById('plataformas');if(!sec||!('IntersectionObserver' in window))return;
   var escena=sec.querySelector('.pl-escena'),rd=sec.querySelector('.pl-rd'),lienzo=sec.querySelector('.pl-rd__lienzo');
+  if(!escena)return;   /* 17 dic 2026: la escena salió del HTML (tarjeta de logos); este archivo ya no se carga */
   var fondo=sec.querySelector('.pl-fondo');
   var fichas=[].slice.call(sec.querySelectorAll('.pl-ficha')),n=fichas.length;
   var marquee=sec.querySelector('.plt-marquee');

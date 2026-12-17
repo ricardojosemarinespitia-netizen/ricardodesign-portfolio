@@ -1,73 +1,38 @@
-/* Servicios v4: un video a la vez, rótulos ligados a video.currentTime, avance automático al cerrar el ciclo. */
+/* Servicios v5 (17 dic 2026): cuatro tarjetas iguales; cada una trae su póster en el HTML y aquí solo se le agrega el video.
+   Fuentes según el ancho real: celular (< 768 px) = *-movil (960x720, 4:3, a todo el ancho y sin texto encima);
+   tarjeta pequeña = *-720; tarjeta grande o pantalla densa = el de 1280. El video se pide al acercarse, suena solo con la mitad
+   de la tarjeta a la vista y se pausa al salir o con la pestaña oculta. Sin bucle propio de rAF (el video lleva su reloj).
+   Quieto (reducido, ?estatico, ahorro de datos, celular con poca memoria o sin IntersectionObserver): solo póster. */
 !function(){
   var S=document.getElementById('servicios');if(!S)return;
-  var G=S.querySelector('.sv-grid'),M=S.querySelector('.sv-marco');if(!G||!M)return;
-  var H=document.documentElement,F=[].slice.call(S.querySelectorAll('.sv-fila')),E=[].slice.call(S.querySelectorAll('.sv-esc'));
-  var B='assets/web/servicios3d/',cn=navigator.connection,dm=navigator.deviceMemory;
-  var Q=matchMedia('(prefers-reduced-motion: reduce)').matches||H.classList.contains('quieto')||/[?&]estatico/.test(location.search)||!!(cn&&cn.saveData)||(H.classList.contains('ligero')&&dm&&dm<=2)||!('IntersectionObserver' in window);
-  var act=0,cargado=false,visible=false,fijo=false,raf=0;
-  G.classList.add('sv-js');G.classList.add(Q?'sv-quieto':'sv-mov');
+  var H=document.documentElement,cn=navigator.connection,dm=navigator.deviceMemory;
+  var M=[].slice.call(S.querySelectorAll('.svc__media[data-n]'));if(!M.length)return;
+  var B='assets/web/servicios3d/',V='?v=5';
+  var Q=matchMedia('(prefers-reduced-motion: reduce)').matches||H.classList.contains('quieto')||/[?&]estatico/.test(location.search)||!!(cn&&cn.saveData)||/(^|-)2g$/.test((cn&&cn.effectiveType)||'')||(H.classList.contains('ligero')&&dm&&dm<=2)||!('IntersectionObserver' in window);
   if(window.RDCAP)RDCAP.estado('servicios',Q?'póster (modo quieto)':'póster (video al llegar a la vista)');
+  if(Q)return;
+  var movil=matchMedia('(max-width:767px)');
 
-  E.forEach(function(e,i){
-    /* 19 oct 2026: el póster (avif/webp/jpg) ya viene en el HTML para que se vea sin JS; aquí solo se agrega el video si se puede */
-    var n=e.getAttribute('data-n');
-    var rot=document.createElement('div');rot.className='sv-rot';
-    e._r=[].map.call(F[i]?F[i].querySelectorAll('li'):[],function(li){var s=document.createElement('span');s.textContent=li.textContent;rot.appendChild(s);return s});
-    e.appendChild(rot);
-    if(Q)return;
-    var v=document.createElement('video');
+  function sufijo(m){
+    if(movil.matches)return '-movil';
+    return m.clientWidth*(window.devicePixelRatio||1)>760?'':'-720';
+  }
+  function armar(m){
+    if(m._v)return m._v;
+    var v=document.createElement('video'),suf=sufijo(m);
     v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('muted','');v.setAttribute('playsinline','');
-    v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.width=960;v.height=540;v.disablePictureInPicture=true;
-    v.addEventListener('playing',function(){v.classList.add('vivo');if(window.RDCAP)RDCAP.estado('servicios','video');pulso()});
-    e._v=v;e.insertBefore(v,rot);
-  });
-
-  function fuentes(e){var v=e&&e._v;if(!v||v._ok)return;v._ok=1;[['mp4','video/mp4'],['webm','video/webm']].forEach(function(t){var s=document.createElement('source');s.src=B+e.getAttribute('data-n')+(matchMedia('(max-width:767px)').matches?'-720':'')+'.'+t[0]+'?v=4';s.type=t[1];v.appendChild(s)});v.load()}
-  function sig(i){return (i+1)%E.length}
-
-  /* un solo rAF, vivo solo mientras el video activo está en pantalla y sonando */
-  function pulso(){if(!raf)raf=requestAnimationFrame(cuadro)}
-  function cuadro(){
-    raf=0;var e=E[act],v=e._v;if(!v||!visible||v.paused)return;
-    var d=v.duration||10,t=v.currentTime,n=e._r.length;
-    if(v._t!=null&&t<v._t-1&&!fijo){v._t=null;ir(sig(act));return}
-    v._t=t;
-    var x=t/d*n,k=Math.floor(x),u=x-k;
-    e._r.forEach(function(s,j){var on=j===k&&u>.06&&u<.94;if(s._on!==on){s._on=on;s.classList.toggle('on',on)}});
-    var p=F[act]&&F[act].querySelector('.sv-prog');if(p)p.style.transform='scaleX('+Math.min(1,t/d).toFixed(4)+')';
-    raf=requestAnimationFrame(cuadro);
+    v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=true;
+    v.width=960;v.height=suf==='-movil'?720:540;
+    [['mp4','video/mp4'],['webm','video/webm']].forEach(function(t){var s=document.createElement('source');s.src=B+m.getAttribute('data-n')+suf+'.'+t[0]+V;s.type=t[1];v.appendChild(s)});
+    v.addEventListener('playing',function(){v.classList.add('vivo');if(window.RDCAP)RDCAP.estado('servicios','video')});
+    m.appendChild(v);m._v=v;v.load();return v;
   }
-  function sonar(){
-    E.forEach(function(e,i){var v=e._v;if(!v)return;if(i===act&&visible){fuentes(e);var r=v.play();r&&r.catch&&r.catch(function(){})}else if(!v.paused)v.pause()});
-  }
-  function ir(i,inicio){
-    if(i===act&&!inicio)return;
-    var prev=F[act]&&F[act].querySelector('.sv-prog');if(prev&&!Q)prev.style.transform='scaleX(0)';
-    act=i;
-    F.forEach(function(f,j){f.classList.toggle('es-activa',j===i);f.setAttribute('aria-current',j===i?'true':'false')});
-    E.forEach(function(e,j){e.classList.toggle('es-activa',j===i)});
-    var e=E[i];e._r.forEach(function(s){s._on=false;s.classList.remove('on')});
-    if(e._v){e._v._t=null;try{e._v.currentTime=0}catch(_){}}
-    sonar();
-    if(!Q&&cargado){var nx=E[sig(i)];setTimeout(function(){if(act===i)fuentes(nx)},2500)}
-  }
+  function sonar(m){var v=armar(m),r=v.play();if(r&&r.catch)r.catch(function(){})}
+  function parar(m){if(m._v&&!m._v.paused)m._v.pause()}
 
-  new IntersectionObserver(function(en){
-    if(!en[0].isIntersecting||cargado)return;cargado=true;
-    E.forEach(function(e){var s=e.querySelector('source[data-srcset]'),im=e.querySelector('img[data-src]');if(s){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')}if(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')}});
-    if(!Q)fuentes(E[act]);
-  },{rootMargin:'100% 0px'}).observe(S);
-  new IntersectionObserver(function(en){visible=en[0].isIntersecting;sonar();if(visible)pulso()},{threshold:.35}).observe(M);
-  document.addEventListener('visibilitychange',function(){if(document.hidden){E.forEach(function(e){e._v&&!e._v.paused&&e._v.pause()})}else sonar()});
-
-  F.forEach(function(f,i){
-    f.addEventListener('click',function(ev){
-      if(ev.target.closest('a'))return;
-      fijo=true;ir(i);
-      var r=M.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)M.scrollIntoView({block:'center',behavior:Q?'auto':'smooth'});
-    });
-    f.addEventListener('focusin',function(){fijo=true;ir(i)});
-  });
-  ir(0,true);
+  /* cerca: se prepara el video (sin reproducir) una pantalla antes; a la vista (50 %): suena */
+  var cerca=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){armar(e.target);cerca.unobserve(e.target)}})},{rootMargin:'60% 0px'});
+  var vista=new IntersectionObserver(function(en){en.forEach(function(e){var m=e.target;m._ver=e.isIntersecting;if(m._ver&&!document.hidden)sonar(m);else parar(m)})},{threshold:.5});
+  M.forEach(function(m){cerca.observe(m);vista.observe(m)});
+  document.addEventListener('visibilitychange',function(){M.forEach(function(m){if(document.hidden)parar(m);else if(m._ver)sonar(m)})});
 }();
