@@ -112,7 +112,7 @@ function cabecera(L, actual, mainId = 'contenido') {
       </ul>
     </nav>
     <div class="nav__acc">
-      <a class="btn btn--laton" ${cot} data-ubicacion="nav">Cotizar${EXT}</a>
+      <a class="btn btn--laton" ${cot} data-ubicacion="nav">Contactar${EXT}</a>
       <button type="button" class="btn btn--linea nav__menu" aria-expanded="false" aria-controls="panel">Menú</button>
     </div>
   </div>
@@ -124,7 +124,7 @@ function cabecera(L, actual, mainId = 'contenido') {
     ${NAV_HOME.map(([h, t]) => `<li><a href="${L.a(h)}">${t}</a></li>`).join('\n    ')}
   </ul>
   <div class="panel__pie">
-    <a class="btn btn--laton" ${cot} data-ubicacion="menu">Cotizar por WhatsApp ${FLECHA}${EXT}</a>
+    <a class="btn btn--laton" ${cot} data-ubicacion="menu">Contactar por WhatsApp ${FLECHA}${EXT}</a>
     <span class="versal">${esc(C.whatsappVisible)} · Atención en toda Colombia</span>
   </div>
 </div>`;

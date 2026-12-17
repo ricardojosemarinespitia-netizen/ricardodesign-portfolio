@@ -9,7 +9,7 @@
     "ciudad": "Bucaramanga",
     "region": "Santander",
     "cobertura": "Bucaramanga y área metropolitana · Atención en toda Colombia",
-    "whatsappGeneral": "Hola Ricardo, quiero cotizar un proyecto para mi negocio."
+    "whatsappGeneral": "Hola Ricardo, quiero contactarte sobre un proyecto para mi negocio."
   },
   "servicios": [
     {
@@ -28,7 +28,7 @@
         "texto": "Cotización a la medida en 24 h",
         "detalle": "Dominio y hosting aparte"
       },
-      "whatsappTexto": "Hola Ricardo, quiero cotizar una página web para mi negocio.",
+      "whatsappTexto": "Hola Ricardo, quiero contactarte sobre una página web para mi negocio.",
       "paquetes": [],
       "noIncluye": [
         "Dominio y hosting (se cobran aparte y quedan a tu nombre).",
@@ -109,7 +109,7 @@
         "texto": "Se cotiza según tu negocio",
         "detalle": "La inversión en Meta va aparte"
       },
-      "whatsappTexto": "Hola Ricardo, quiero cotizar Meta Ads para mi negocio.",
+      "whatsappTexto": "Hola Ricardo, quiero contactarte sobre Meta Ads para mi negocio.",
       "paquetes": [
         {
           "nombre": "Plan Base",

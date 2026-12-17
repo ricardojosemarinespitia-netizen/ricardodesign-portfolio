@@ -32,7 +32,7 @@ export function paginas(ctx, crearLinks) {
   <p class="svc-frase">${esc(s.frase)}</p>
   <p class="svc-precio"><b>${esc(s.precio.texto)}</b></p>
   <div class="svc2-pie">
-    ${btnWa(s.whatsappTexto, 'Cotizar ' + s.nombre.toLowerCase(), 'btn btn-pri btn-sm', s.id, 'tarjeta-servicio')}
+    ${btnWa(s.whatsappTexto, 'Contactar ' + s.nombre.toLowerCase(), 'btn btn-pri btn-sm', s.id, 'tarjeta-servicio')}
     <a class="enlace svc2-mas" href="${L.a(s.ruta)}" data-modal="svm-${s.id}" aria-haspopup="dialog">Ver qué incluye<span class="sr-only"> en ${esc(s.nombre)}</span> <span class="fl" aria-hidden="true">→</span></a>
   </div>
   <template id="svm-${s.id}">
@@ -42,7 +42,7 @@ export function paginas(ctx, crearLinks) {
     <h3 class="pjm-sub">Qué incluye</h3>
     <ul class="lista-check">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
     <p class="svc-precio svc-precio--modal"><b>${esc(s.precio.texto)}</b> <span>${esc(s.precio.detalle)}</span></p>
-    <div class="pjm-links">${btnWa(s.whatsappTexto, 'Cotizar ' + s.nombre.toLowerCase(), 'btn btn-pri btn-sm', s.id, 'modal-servicio')}<a class="btn btn-sec btn-sm" href="${L.a(s.ruta)}">Ver página completa <span class="fl" aria-hidden="true">→</span></a></div>
+    <div class="pjm-links">${btnWa(s.whatsappTexto, 'Contactar ' + s.nombre.toLowerCase(), 'btn btn-pri btn-sm', s.id, 'modal-servicio')}<a class="btn btn-sec btn-sm" href="${L.a(s.ruta)}">Ver página completa <span class="fl" aria-hidden="true">→</span></a></div>
   </template>
 </article>`;
 
@@ -217,7 +217,7 @@ ${ids.map((id, i) => `<div class="sim-panel" role="tabpanel" id="${pre}-p-${id}"
   <h3>${esc(p.nombre)}${p.estado === 'por_validar' ? ' <span class="chip">Por validar</span>' : ''}</h3>
   <div><p class="paq-precio paq-precio--cotiza">${esc(p.precio)}</p><p class="paq-unidad">${esc(p.unidad)}</p></div>
   <ul class="lista-check">${p.incluye.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  ${btnWa(`Hola Ricardo, quiero cotizar ${/^plan /i.test(p.nombre) ? 'el ' + p.nombre : 'el plan ' + p.nombre.toLowerCase()} de ${s.nombreLargo}.`, 'Cotizar este plan', p.destacado ? 'btn btn-claro' : 'btn btn-sec', s.id, 'paquete')}
+  ${btnWa(`Hola Ricardo, quiero contactarte sobre ${/^plan /i.test(p.nombre) ? 'el ' + p.nombre : 'el plan ' + p.nombre.toLowerCase()} de ${s.nombreLargo}.`, 'Contactar por este plan', p.destacado ? 'btn btn-claro' : 'btn btn-sec', s.id, 'paquete')}
 </article>`).join('')}</div>`;
   };
 
@@ -276,7 +276,7 @@ ${ids.map((id, i) => `<div class="sim-panel" role="tabpanel" id="${pre}-p-${id}"
     <p class="kicker hero-eyebrow">Estudio digital en Bucaramanga</p>
     <h1 id="h1" class="h1-gigante"><span class="ln l1"><span>Páginas web,</span></span> <span class="ln l2"><span>publicidad en Meta</span></span> <span class="ln l3"><span>y contenido para redes</span></span> <span class="ln l4"><span>que <em class="clave">venden</em></span></span></h1>
     <p class="hero-desc">Diseñamos tu página, la conectamos a pagos, correos y registros automáticos, y llevamos clientes con anuncios medidos y contenido que se ve profesional.</p>
-    <div class="acciones">${btnWa(C.whatsappGeneral, 'Cotizar mi proyecto', 'btn btn-pri btn-pulso', 'general', 'hero')}<a class="btn btn-sec" href="#servicios">Ver servicios <span class="fl" aria-hidden="true">→</span></a></div>
+    <div class="acciones">${btnWa(C.whatsappGeneral, 'Contactar mi proyecto', 'btn btn-pri btn-pulso', 'general', 'hero')}<a class="btn btn-sec" href="#servicios">Ver servicios <span class="fl" aria-hidden="true">→</span></a></div>
     </div>
     ${collage(L)}
    </div>
@@ -309,7 +309,7 @@ ${ids.map((id, i) => `<div class="sim-panel" role="tabpanel" id="${pre}-p-${id}"
       <div class="plan-res" aria-live="polite">
         <h4>Tu selección</h4>
         <ul class="plan-lista"><li class="vacio">Elige uno o varios servicios.</li></ul>
-        <a class="btn btn-pri" style="width:100%" href="${wa(C.whatsappGeneral)}" target="_blank" rel="noopener noreferrer" data-plan-enviar data-ubicacion="arma-tu-plan">${ICO_WA}Cotizar por WhatsApp${EXT}</a>
+        <a class="btn btn-pri" style="width:100%" href="${wa(C.whatsappGeneral)}" target="_blank" rel="noopener noreferrer" data-plan-enviar data-ubicacion="arma-tu-plan">${ICO_WA}Contactar por WhatsApp${EXT}</a>
         <p class="nota">Todo se cotiza según tu negocio, también los paquetes combinados.</p>
       </div>
     </div>
@@ -429,7 +429,7 @@ ${migas(L, MIGAS)}
   <p class="kicker">Meta Ads · Facebook e Instagram</p>
   <h1>Meta Ads con estudio de público y <em>medición real</em></h1>
   <p class="lead">Anuncios en Facebook, Instagram y WhatsApp pensados para tu cliente ideal, conectados a tu página web para saber qué funciona y qué no.</p>
-  <div class="acciones">${btnWa(s.whatsappTexto, 'Cotizar Meta Ads', 'btn btn-pri', 'ads', 'hero')}<a class="btn btn-sec" href="#fases">Ver cómo trabajamos</a></div>
+  <div class="acciones">${btnWa(s.whatsappTexto, 'Contactar Meta Ads', 'btn btn-pri', 'ads', 'hero')}<a class="btn btn-sec" href="#fases">Ver cómo trabajamos</a></div>
 </div></section>
 
 <section class="sec" aria-labelledby="pq-h" style="padding-top:0"><div class="wrap">
@@ -501,7 +501,7 @@ ${migas(L, MIGAS)}
 ${proyectosDe('ads', L)}
 
 <section class="sec" aria-labelledby="faq-h"><div class="wrap">${cabSec('Preguntas', 'Preguntas sobre <em>Meta Ads</em>', '', 'faq-h')}${faq(FAQ)}</div></section>
-${ctaFinal('¿Listo para anunciar <em>con datos?</em>', 'Cuéntanos qué vendes y a quién. Te respondemos con una propuesta por WhatsApp.', s.whatsappTexto, 'Cotizar Meta Ads', 'ads')}
+${ctaFinal('¿Listo para anunciar <em>con datos?</em>', 'Cuéntanos qué vendes y a quién. Te respondemos con una propuesta por WhatsApp.', s.whatsappTexto, 'Contactar Meta Ads', 'ads')}
 ${relacionados(L, 'ads')}`;
     out.push({ salida, actual: 'ads', servicio: 'ads', cuerpo,
       title: 'Meta Ads en Bucaramanga | Ricardo Design',
@@ -536,7 +536,7 @@ ${migas(L, MIGAS)}
   <p class="kicker">Servicio nuevo · Contenido para redes</p>
   <h1>Contenido para redes sociales que muestra tu marca <em>y vende</em></h1>
   <p class="lead">Planeamos, diseñamos y editamos tus publicaciones cada mes para que tu Instagram, Facebook y TikTok se vean profesionales y constantes.</p>
-  <div class="acciones">${btnWa(s.whatsappTexto, 'Cotizar contenido', 'btn btn-pri', 'contenido', 'hero')}<a class="btn btn-sec" href="#formatos">Ver formatos</a></div>
+  <div class="acciones">${btnWa(s.whatsappTexto, 'Contactar contenido', 'btn btn-pri', 'contenido', 'hero')}<a class="btn btn-sec" href="#formatos">Ver formatos</a></div>
 </div></section>
 
 <section class="sec" id="formatos" aria-labelledby="fmt-h" style="padding-top:0"><div class="wrap">
@@ -560,7 +560,7 @@ ${migas(L, MIGAS)}
 <section class="sec" id="paquete" aria-labelledby="paq-h"><div class="wrap">
   ${visibles(s).length ? cabSec('Paquetes', 'Elige tu <em>ritmo</em>', '', 'paq-h') + paqCards(s) : `<div class="contacto-grid">
     <div class="rv"><p class="kicker">Tu paquete</p><h2 class="h-sec" id="paq-h">Arma tu paquete <em>a la medida</em></h2><p class="lead">Cada marca necesita una cantidad distinta de piezas. Dinos qué quieres y te enviamos la cotización por WhatsApp.</p></div>
-    <div class="rv rv-d1">${formWa(L, 'Hola Ricardo, quiero cotizar contenido para mis redes.',
+    <div class="rv rv-d1">${formWa(L, 'Hola Ricardo, quiero contactarte sobre contenido para mis redes.',
       opciones('piezas', 'Piezas al mes', ['Unas 8', 'Entre 12 y 16', 'Más de 20', 'No sé todavía']) +
       checks('formatos', 'Formatos', ['Posts', 'Carruseles', 'Reels', 'Historias', 'Calendario']) +
       checks('redes', 'Redes', ['Instagram', 'Facebook', 'TikTok']) +
@@ -581,7 +581,7 @@ ${migas(L, MIGAS)}
 </div></section>
 ${proyectosDe('contenido', L)}
 <section class="sec" aria-labelledby="faq-h"><div class="wrap">${cabSec('Preguntas', 'Preguntas sobre <em>contenido</em>', '', 'faq-h')}${faq(FAQ)}</div></section>
-${ctaFinal('Que tus redes se vean <em>como tu marca</em>', 'Te proponemos un calendario y un paquete según tu ritmo de publicación.', s.whatsappTexto, 'Cotizar contenido', 'contenido')}
+${ctaFinal('Que tus redes se vean <em>como tu marca</em>', 'Te proponemos un calendario y un paquete según tu ritmo de publicación.', s.whatsappTexto, 'Contactar contenido', 'contenido')}
 ${relacionados(L, 'contenido')}`;
     out.push({ salida, actual: 'contenido', servicio: 'contenido', cuerpo,
       title: 'Contenido para redes en Bucaramanga | Ricardo Design',
@@ -606,7 +606,7 @@ ${migas(L, MIGAS)}
   <p class="kicker">Diseño web</p>
   <h1>Diseño de páginas web en Bucaramanga, <em>a la medida de tu negocio</em></h1>
   <p class="lead">Una página que se ve bien en el celular, carga rápido, cobra en línea y te avisa de cada venta. Hecha para tus clientes, no para una plantilla.</p>
-  <div class="acciones">${btnWa(s.whatsappTexto, 'Cotizar mi página', 'btn btn-pri', 'web', 'hero')}<a class="btn btn-sec" href="#incluye">Qué incluye</a></div>
+  <div class="acciones">${btnWa(s.whatsappTexto, 'Contactar mi página', 'btn btn-pri', 'web', 'hero')}<a class="btn btn-sec" href="#incluye">Qué incluye</a></div>
 </div></section>
 
 <section class="sec" aria-labelledby="pq-h" style="padding-top:0"><div class="wrap">
@@ -642,7 +642,7 @@ ${migas(L, MIGAS)}
 </div></section>
 ${proyectosDe('web', L)}
 <section class="sec" aria-labelledby="faq-h"><div class="wrap">${cabSec('Preguntas', 'Preguntas sobre <em>diseño web</em>', '', 'faq-h')}${faq(FAQ)}</div></section>
-${ctaFinal('¿Empezamos <em>tu página?</em>', 'Cuéntanos qué vendes y cómo te contactan tus clientes. Te enviamos la cotización en 24 horas hábiles.', s.whatsappTexto, 'Cotizar mi página', 'web')}
+${ctaFinal('¿Empezamos <em>tu página?</em>', 'Cuéntanos qué vendes y cómo te contactan tus clientes. Te enviamos la cotización en 24 horas hábiles.', s.whatsappTexto, 'Contactar mi página', 'web')}
 ${relacionados(L, 'web')}`;
     out.push({ salida, actual: 'web', servicio: 'web', cuerpo,
       title: 'Diseño web en Bucaramanga | Ricardo Design',
@@ -719,7 +719,7 @@ ${migas(L, MIGAS)}
   ${pjMosaico(proyectos, L)}
   <p class="pj-externos"><b>Meta Ads sin página propia.</b> También gestionamos la pauta de <a class="enlace" href="https://www.instagram.com/abbart.rt/" target="_blank" rel="noopener noreferrer">Abbárt${EXT} <span aria-hidden="true">↗</span></a> y de <a class="enlace" href="https://piracanto.com" target="_blank" rel="noopener noreferrer">Piracanto × María Pía${EXT} <span aria-hidden="true">↗</span></a>.</p>
 </div></section>
-${ctaFinal('¿Quieres algo <em>así?</em>', 'Cuéntanos tu idea y te enviamos una propuesta.', C.whatsappGeneral, 'Cotizar mi proyecto', 'general')}`;
+${ctaFinal('¿Quieres algo <em>así?</em>', 'Cuéntanos tu idea y te enviamos una propuesta.', C.whatsappGeneral, 'Contactar mi proyecto', 'general')}`;
     out.push({ salida, actual: 'proyectos', cuerpo,
       title: 'Proyectos de diseño web y Meta Ads | Ricardo Design',
       desc: 'Tiendas en línea, catálogos y campañas de Meta Ads que hemos construido para negocios en Colombia.',
@@ -748,7 +748,7 @@ ${migas(L, MIGAS)}
   ${mets.length || cs.resultado ? `<section class="caso-sec" aria-labelledby="res-h"><h2 id="res-h">Resultados</h2><div class="prosa">${cs.resultado ? `<p>${esc(cs.resultado)}</p>` : ''}${mets.map((m) => `<p><strong>${esc(m.label)}:</strong> ${esc(m.valor)} (${esc(m.periodo)}${m.base ? ', vs. ' + esc(m.base) : ''}; fuente: ${esc(m.fuente)}, con autorización del cliente).</p>`).join('')}</div></section>` : ''}
   ${p.testimonio && p.testimonio.autorizado ? `<section class="caso-sec"><h2>Testimonio</h2><figure><blockquote><p class="sobre-cita">“${esc(p.testimonio.cita)}”</p></blockquote><figcaption>${esc(p.testimonio.autor)}</figcaption></figure></section>` : ''}
 </div>
-${ctaFinal('¿Quieres algo <em>así?</em>', 'Cuéntanos tu negocio y te enviamos una propuesta.', `Hola Ricardo, vi el proyecto ${p.cliente} y quiero algo similar.`, 'Cotizar', p.servicios[0])}
+${ctaFinal('¿Quieres algo <em>así?</em>', 'Cuéntanos tu negocio y te enviamos una propuesta.', `Hola Ricardo, vi el proyecto ${p.cliente} y quiero algo similar.`, 'Contactar', p.servicios[0])}
 ${otros.length ? `<section class="sec" aria-labelledby="otros-h"><div class="wrap">${cabSec('Más trabajo', 'Otros <em>proyectos</em>', '', 'otros-h')}<div class="pj-grid">${otros.map((x, i) => pjCard(x, L, i)).join('')}</div></div></section>` : ''}`;
     out.push({ salida, actual: 'proyectos', cuerpo, noindex: !casoIndexable(p), ogType: 'article',
       title: `${p.titulo} para ${p.cliente} · Caso | Ricardo Design`, desc: p.resumen,
