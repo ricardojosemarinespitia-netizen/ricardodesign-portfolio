@@ -2,10 +2,8 @@
    Coreografía por scroll (scrub): 1) entra el papel (fondo fijo + rd), sin texto;
    2) el texto entra por grupos: kicker y su hilo, titular por líneas (máscara), lede, filete de las cláusulas que se dibuja,
       folios 01-04 con su objeto, "Campañas rentables." y letra chica.
-   Íconos: hoja 12x6 (72 cuadros de 5°, sin sombra) de assets/web/garantia3d/<nombre>-gira72.(avif|webp), cargada al acercarse.
-   17 dic 2026: ya NO giran 360°; se mecen de frente dentro de una fila de la hoja (CSS g3d-mece en pliego.css: fila 0 para plazos,
-   reportes y ajustes; fila 5 para entregables) y se pausan fuera de pantalla. Reducido, ?estatico, WebView de Instagram/Facebook y ahorro de datos:
-   primer cuadro de la misma hoja, quieto, sin animación. Si el archivo no existe, queda el SVG. Texto siempre en el DOM. */
+   Íconos: se mecen de lado a lado (±32° alrededor del frente, 8 s ida y vuelta, 60 fps) con video recompuesto en canvas (js/g3d.js); pausa fuera
+   de pantalla y con la pestaña oculta. Reducido, ?estatico, ahorro de datos o sin WebGL: foto fija. Texto siempre en el DOM. */
 (function () {
   var sec = document.getElementById('garantia');
   if (!sec) return;
@@ -15,10 +13,8 @@
   function Q(s, e) { return [].slice.call((e || sec).querySelectorAll(s)); }
   function abs(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
 
-  /* ---------- íconos 3D en tiempo real (js/g3d.js, WebGL propio) ----------
-     Se arman al acercarse (900 px). Vaivén ±32°, puntero y scroll inclinan el objeto de verdad; cada uno vive.
-     Reducido, ?estatico, WebView de Instagram/Facebook, ahorro de datos o sin WebGL: foto fija (assets/web/garantia3d/v2). */
-  /* 19 oct 2026: el WebView de Instagram/Facebook ya no apaga el 3D (g3d es WebGL1 propio y corre ahí); solo render por software, reducido o ahorro */
+  /* ---------- íconos 3D: vaivén fluido por video (js/g3d.js) ----------
+     Se arman al acercarse (900 px). Reducido, ?estatico, ahorro de datos, render por software o sin WebGL: foto fija. */
   var fijo = quieto || ahorro || !!(window.RDCAP && RDCAP.software);
   var icos = Q('.g3d'), G = null;
   function foto(g) {
@@ -33,29 +29,36 @@
   function armar() {
     if (G) return;
     G = { ok: false };
-    if (fijo) { icos.forEach(foto); return; }
-    /* objetos reales de Blender (pieza 4): hoja 12x6 de 72 cuadros por objeto; una sola capa que se mece en su fila (pliego.css) */
-    var av = window.G3D_AVIF !== false;
-    icos.forEach(function (g, i) {
-      var n = g.getAttribute('data-g3d'), giro = document.createElement('span'), a = document.createElement('span');
-      giro.className = 'g3d__giro'; a.className = 'g3d__c';
-      a.style.backgroundImage = 'url(assets/web/garantia3d/' + n + '-gira72' + (av ? '.avif' : '.webp') + ')';
-      giro.appendChild(a); g.insertBefore(giro, g.firstChild);
-      g.style.setProperty('--g3d-d', (-i * 1.9).toFixed(1) + 's');
-      g.classList.add('g3d--vivo', 'g3d--gira');
+    if (fijo || !window.G3V) { icos.forEach(foto); return; }
+    /* 17 dic 2026: vaivén senoidal de ±32° alrededor del frente, 8 s ida y vuelta, 60 fps (corrección de Ricardo: no dan la vuelta, se mecen; el rd sí gira). Un solo video para los cuatro objetos
+       (assets/web/garantia3d/gira-objetos.mp4: 4 fichas de 192 px, color arriba y alfa abajo, cada una a su tiempo; lo genera scripts/garantia-video.py), recompuesto
+       por js/g3d.js y copiado a un <canvas> 2D por objeto, del mismo tamaño que la hoja de antes. Mientras carga se ve el SVG;
+       si el video no arranca (ahorro de energía de iOS, sin WebGL, error) queda la foto fija. */
+    var ORDEN = ['entregables', 'plazos', 'reportes', 'ajustes'], F = 192, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var its = icos.map(function (g) {
+      var c = document.createElement('canvas'); c.className = 'g3d__vid'; c.setAttribute('aria-hidden', 'true');
+      g.insertBefore(c, g.firstChild);
+      return { g: g, c: c, x: c.getContext('2d'), i: ORDEN.indexOf(g.getAttribute('data-g3d')), w: 0 };
+    }).filter(function (it) { return it.i >= 0 && it.x; });
+    function medir() { its.forEach(function (it) { var w = Math.round((it.c.clientWidth || 80) * dpr); if (w !== it.w) { it.w = w; it.c.width = it.c.height = w; } }); }
+    medir(); addEventListener('resize', medir, { passive: true });
+    var P = G3V({ src: 'assets/web/garantia3d/gira-objetos.mp4?v=2', cw: F * 4, ch: F, ao: F, padre: sec,
+      cuadro: function (cv) { its.forEach(function (it) { it.x.clearRect(0, 0, it.w, it.w); it.x.drawImage(cv, it.i * F, 0, F, F, 0, 0, it.w, it.w); }); },
+      alVivir: function () { icos.forEach(function (g) { g.classList.add('g3d--vivo', 'g3d--vid'); }); if (window.RDCAP) RDCAP.estado('iconos', 'video vaivén ±32°, 60 fps'); },
+      alFallar: function (e) { icos.forEach(function (g) { g.classList.remove('g3d--vid'); foto(g); }); if (window.RDCAP) RDCAP.estado('iconos', 'foto (video: ' + (e && e.message || e) + ')'); }
     });
-    var vista = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('g3d--en', e.isIntersecting); });
-    }, { rootMargin: '60px 0px' });
-    icos.forEach(function (g) { vista.observe(g); });
-    if (window.RDCAP) RDCAP.estado('iconos', 'hoja Blender, vaivén de frente');
+    if (!P) { icos.forEach(foto); return; }
+    var dentro = false;   /* se observa la sección: su clip-path impide observar a los hijos (IntersectionObserver lo respeta) */
+    function seguir() { if (dentro && !document.hidden) P.play(); else P.pause(); }
+    new IntersectionObserver(function (es) { dentro = es[0].isIntersecting; seguir(); }, { rootMargin: '80px 0px' }).observe(sec);
+    document.addEventListener('visibilitychange', seguir);
   }
   function cl(x) { return Math.max(-1, Math.min(1, x)); }
   if (icos.length && sec.querySelector('[data-g3d-on]') && 'IntersectionObserver' in window) {
     var cerca = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { cerca.disconnect(); armar(); }
+      if (es[0].isIntersecting) { cerca.disconnect(); armar(); }
     }, { rootMargin: '900px 0px' });
-    icos.forEach(function (g) { cerca.observe(g); });
+    cerca.observe(sec);                                          /* la sección, no los íconos: el clip-path los oculta del observador */
   }
 
   /* rd: se inclina apenas hacia el puntero (variables CSS sobre el <picture>; la entrada usa el contenedor) */
@@ -162,8 +165,29 @@
   var root = document.documentElement, t = navigator, red = t.connection || {};
   /* 19 oct 2026: se decide por capacidades reales (RDCAP), no por el UA; reducido y red 2g siguen en póster */
   var C = window.RDCAP;
-  if (!C || !C.puede3d() || root.classList.contains('quieto') || matchMedia('(prefers-reduced-motion: reduce)').matches || /(^|-)2g$/.test(red.effectiveType || '')) { if (C) C.estado('garantia', 'póster' + (C.motivo ? ' (' + C.motivo + ')' : '')); return; }
   var hecho = 0, zona = document.getElementById('garantia');
+  if (!C || root.classList.contains('quieto') || C.estatico || C.saveData || C.software || matchMedia('(prefers-reduced-motion: reduce)').matches || /(^|-)2g$/.test(red.effectiveType || '')) { if (C) C.estado('garantia', 'póster' + (C.motivo ? ' (' + C.motivo + ')' : '')); return; }
+  /* 17 dic 2026: donde el 3D en vivo no corre (celular, táctil, < 901 px, sin WebGL2) el rd gira igual con el video de sus propios
+     cuadros (assets/web/garantia/rd-gira.mp4: 960 cuadros del mismo motor rd3d, 16 s por vuelta, 60 fps), recompuesto por js/g3d.js
+     sobre el mismo lienzo y con la misma sombra que sigue al giro (--rd-sh). Si el video no arranca, queda el póster. */
+  if (!C.puede3d()) {
+    if (!window.G3V) return;
+    var vcerca = new IntersectionObserver(function (es) {
+      if (hecho || !es[0].isIntersecting) return; hecho = 1; vcerca.disconnect();
+      var P = G3V({ src: 'assets/web/garantia/rd-gira.mp4?v=1', cw: 360, ch: 360, ao: 368, H: 736, padre: zona,
+        cuadro: function (cv, t) { rd.style.setProperty('--rd-sh', (.5 + .5 * Math.abs(Math.cos(t / 16 * 2 * Math.PI))).toFixed(3)); },
+        alVivir: function () { rd.classList.add('rd-vivo'); C.estado('garantia', 'video 360°, 60 fps'); },
+        alFallar: function (e) { rd.classList.remove('rd-vivo'); C.estado('garantia', 'póster (video: ' + (e && e.message || e) + ')'); } });
+      if (!P) { C.estado('garantia', 'póster (sin WebGL)'); return; }
+      P.cv.className = 'pliego__rd-lienzo'; rd.appendChild(P.cv);
+      var dentro = false;
+      function seguir() { if (dentro && !document.hidden) P.play(); else P.pause(); }
+      new IntersectionObserver(function (e2) { dentro = e2[0].isIntersecting; seguir(); }, { rootMargin: '80px 0px' }).observe(zona);
+      document.addEventListener('visibilitychange', seguir);
+    }, { rootMargin: '700px 0px' });
+    vcerca.observe(zona);
+    return;
+  }
   var cerca = new IntersectionObserver(function (es) {
     if (hecho || !es[0].isIntersecting) return; hecho = 1; cerca.disconnect();
     C.modulo('js/rd3d.min.js').then(function (m) {
