@@ -1,0 +1,85 @@
+{
+ "descripcion": "Cuatro esquinas del area de pantalla (sup. izq., sup. der., inf. der., inf. izq.) en pixeles de cada archivo. El origen es la esquina superior izquierda de la imagen.",
+ "radio_esquinas_mm": 5.0,
+ "ancho_pantalla_mm": 229.0,
+ "tamanos": {
+  "560": {
+   "imagen": [
+    560,
+    460
+   ],
+   "esquinas": [
+    [
+     88.65,
+     81.11
+    ],
+    [
+     506.45,
+     62.82
+    ],
+    [
+     494.81,
+     400.07
+    ],
+    [
+     69.45,
+     381.13
+    ]
+   ],
+   "radio_esquinas_px": 9.13,
+   "css_matrix3d_para_elemento_1440x1000": "matrix3d(0.25172364,-0.017466411,0,-7.5851998e-05,-0.020641933,0.29210691,0,-2.076218e-05,0,0,1,0,88.65,81.11,0,1)"
+  },
+  "900": {
+   "imagen": [
+    900,
+    740
+   ],
+   "esquinas": [
+    [
+     142.47,
+     130.35
+    ],
+    [
+     813.93,
+     100.97
+    ],
+    [
+     795.24,
+     642.98
+    ],
+    [
+     111.61,
+     612.52
+    ]
+   ],
+   "radio_esquinas_px": 14.67,
+   "css_matrix3d_para_elemento_1440x1000": "matrix3d(0.40454852,-0.028062165,0,-7.585805e-05,-0.0331802,0.46943665,0,-2.0788458e-05,0,0,1,0,142.47,130.35,0,1)"
+  },
+  "1800": {
+   "imagen": [
+    1800,
+    1480
+   ],
+   "esquinas": [
+    [
+     284.95,
+     260.7
+    ],
+    [
+     1627.86,
+     201.93
+    ],
+    [
+     1590.47,
+     1285.95
+    ],
+    [
+     223.23,
+     1225.05
+    ]
+   ],
+   "radio_esquinas_px": 29.35,
+   "css_matrix3d_para_elemento_1440x1000": "matrix3d(0.80909969,-0.056129327,0,-7.5852162e-05,-0.066359169,0.93889099,0,-2.0782015e-05,0,0,1,0,284.95,260.7,0,1)"
+  }
+ }
+}

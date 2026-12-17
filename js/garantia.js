@@ -22,8 +22,8 @@
     var n = g.getAttribute('data-g3d'), im = new Image();
     im.className = 'g3d__foto'; im.alt = ''; im.decoding = 'async'; im.width = im.height = 240;
     im.onload = function () { g.classList.add('g3d--vivo'); if (window.RDCAP) RDCAP.estado('iconos', 'foto'); };
-    im.src = 'assets/web/garantia3d/' + n + '-320' + (window.G3D_AVIF === false ? '.webp' : '.avif');
-    im.onerror = function () { if (/avif$/.test(im.src)) im.src = im.src.replace(/avif$/, 'webp'); else if (/webp$/.test(im.src)) im.src = im.src.replace(/webp$/, 'png'); else if (window.RDCAP) RDCAP.estado('iconos', 'svg (falló la foto)'); };
+    im.src = 'assets/web/garantia3d/' + n + '-320' + (window.G3D_AVIF === false ? '.webp' : '.avif') + '?v=2';
+    im.onerror = function () { if (/avif\b/.test(im.src)) im.src = im.src.replace(/avif\b/, 'webp'); else if (/webp\b/.test(im.src)) im.src = im.src.replace(/webp\b/, 'png'); else if (window.RDCAP) RDCAP.estado('iconos', 'svg (falló la foto)'); };
     g.insertBefore(im, g.firstChild);
   }
   function armar() {
@@ -31,10 +31,10 @@
     G = { ok: false };
     if (fijo || !window.G3V) { icos.forEach(foto); return; }
     /* 17 dic 2026: vaivén senoidal de ±32° alrededor del frente, 8 s ida y vuelta, 60 fps (corrección de Ricardo: no dan la vuelta, se mecen; el rd sí gira). Un solo video para los cuatro objetos
-       (assets/web/garantia3d/gira-objetos.mp4: 4 fichas de 192 px, color arriba y alfa abajo, cada una a su tiempo; lo genera scripts/garantia-video.py), recompuesto
+       (assets/web/garantia3d/gira-objetos.mp4: 4 fichas de 256 px, color arriba y alfa abajo, cada una a su tiempo; lo genera scripts/garantia-video.py), recompuesto
        por js/g3d.js y copiado a un <canvas> 2D por objeto, del mismo tamaño que la hoja de antes. Mientras carga se ve el SVG;
        si el video no arranca (ahorro de energía de iOS, sin WebGL, error) queda la foto fija. */
-    var ORDEN = ['entregables', 'plazos', 'reportes', 'ajustes'], F = 192, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ORDEN = ['entregables', 'plazos', 'reportes', 'ajustes'], F = 256, dpr = Math.min(window.devicePixelRatio || 1, 3);   /* fichas de 256 px (scripts/garantia-video.py --ficha) */
     var its = icos.map(function (g) {
       var c = document.createElement('canvas'); c.className = 'g3d__vid'; c.setAttribute('aria-hidden', 'true');
       g.insertBefore(c, g.firstChild);
@@ -42,7 +42,7 @@
     }).filter(function (it) { return it.i >= 0 && it.x; });
     function medir() { its.forEach(function (it) { var w = Math.round((it.c.clientWidth || 80) * dpr); if (w !== it.w) { it.w = w; it.c.width = it.c.height = w; } }); }
     medir(); addEventListener('resize', medir, { passive: true });
-    var P = G3V({ src: 'assets/web/garantia3d/gira-objetos.mp4?v=2', cw: F * 4, ch: F, ao: F, padre: sec,
+    var P = G3V({ src: 'assets/web/garantia3d/gira-objetos.mp4?v=4', cw: F * 4, ch: F, ao: F, padre: sec,
       cuadro: function (cv) { its.forEach(function (it) { it.x.clearRect(0, 0, it.w, it.w); it.x.drawImage(cv, it.i * F, 0, F, F, 0, 0, it.w, it.w); }); },
       alVivir: function () { icos.forEach(function (g) { g.classList.add('g3d--vivo', 'g3d--vid'); }); if (window.RDCAP) RDCAP.estado('iconos', 'video vaivén ±32°, 60 fps'); },
       alFallar: function (e) { icos.forEach(function (g) { g.classList.remove('g3d--vid'); foto(g); }); if (window.RDCAP) RDCAP.estado('iconos', 'foto (video: ' + (e && e.message || e) + ')'); }

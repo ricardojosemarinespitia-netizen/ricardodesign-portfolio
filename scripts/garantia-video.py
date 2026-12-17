@@ -7,9 +7,11 @@
 # Entrada por objeto: hoja de giro de 72 cuadros (12 columnas x 6 filas, cuadro i = yaw 5° x i, fondo transparente),
 #   por defecto assets/web/garantia3d/<nombre>-gira72.webp. Si llegan cuadros nuevos de Blender, basta con reemplazar esa hoja
 #   (o pasar --hoja nombre=ruta) y, si el frente no es el cuadro 0, --frente nombre=indice. Cualquier tamaño de cuadro sirve:
-#   se lleva a 192 px (js/garantia.js espera fichas de 192).
+#   se lleva a --ficha px (por defecto 256; js/garantia.js lee el tamaño de la ficha de la constante F).
+# Entrada alternativa (Blender ya renderiza el vaivén): --cuadros nombre=carpeta con PNG transparentes ordenados por nombre que van
+#   de -R° a +R° en pasos iguales (R = --rango nombre=32, por defecto 32). Ej.: --cuadros ajustes=.../garantia/web/ajustes (65 cuadros, 1°).
 # Salida: assets/web/garantia3d/gira-objetos.mp4 (H.264). Cuatro fichas de 192 px en fila (entregables, plazos, reportes, ajustes);
-#   arriba el color premultiplicado, abajo la máscara de alfa. js/g3d.js lo recompone en canvas.
+#   arriba el color premultiplicado, abajo la máscara de alfa. Fichas de --ficha px. js/g3d.js lo recompone en canvas.
 # Movimiento: ángulo(t) = frente + amp · sin(2π t / periodo + desfase del objeto). Los ángulos entre dos cuadros de Blender se
 #   generan por flujo óptico (OpenCV DIS) en las dos direcciones, sin mezcla a ciegas: sin fantasmas ni pasos. El bucle cierra exacto.
 # Requiere: Python 3 con numpy, opencv-python y Pillow; ffmpeg en el PATH. Después de regenerar, sube ?v= del mp4 en js/garantia.js,
@@ -20,7 +22,7 @@ from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDEN = ['entregables', 'plazos', 'reportes', 'ajustes']
-F = 192
+F = 256
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--amp', type=float, default=32, help='amplitud del vaivén en grados (no pasar de ~40: se vería de canto)')
@@ -29,13 +31,31 @@ ap.add_argument('--fps', type=int, default=60)
 ap.add_argument('--hoja', action='append', default=[], help='nombre=ruta de una hoja de giro distinta a la de siempre')
 ap.add_argument('--frente', action='append', default=[], help='nombre=índice del cuadro de frente (0-71), por defecto 0')
 ap.add_argument('--crf', type=int, default=22)
+ap.add_argument('--ficha', type=int, default=256, help='lado de cada ficha en px')
+ap.add_argument('--cuadros', action='append', default=[], help='nombre=carpeta de PNG en vaivén (-R..+R)')
+ap.add_argument('--rango', action='append', default=[], help='nombre=R grados del vaivén de --cuadros (por defecto 32)')
 ap.add_argument('--salida', default=os.path.join(RAIZ, 'assets/web/garantia3d/gira-objetos.mp4'))
 a = ap.parse_args()
 hojas = {n: os.path.join(RAIZ, f'assets/web/garantia3d/{n}-gira72.webp') for n in ORDEN}
 for h in a.hoja: k, v = h.split('=', 1); hojas[k] = v
+F = a.ficha
+# 17 dic 2026: entregables (caja con visto) y ajustes (rueda de ajuste) ya vienen de Blender en vaivén de -32° a +32° (65 cuadros de 384 px)
+V2 = 'D:/DOCUMENTOS/COWORK GENERAL/PROPUESTAS_RICARDODESIGN/LANDING_2026-12-15/3D/v2/garantia/web/'
+carpetas = {n: V2 + n for n in ('entregables', 'ajustes') if os.path.isdir(V2 + n)}
+for h in a.cuadros: k, v = h.split('=', 1); carpetas[k] = v
+rango = {n: 32.0 for n in ORDEN}
+for h in a.rango: k, v = h.split('=', 1); rango[k] = float(v)
 frente = {n: 0 for n in ORDEN}
 for h in a.frente: k, v = h.split('=', 1); frente[k] = int(v)
 DESFASE = {n: i * 2 * math.pi / 4.6 for i, n in enumerate(ORDEN)}   # cada objeto va a su tiempo
+
+def premul(f):
+    x = np.asarray(f.convert('RGBA').resize((F, F), Image.LANCZOS), np.float32); al = x[..., 3:4] / 255
+    return np.concatenate([x[..., :3] * al, x[..., 3:4]], 2)
+
+def cuadros_carpeta(ruta):
+    fs = sorted(f for f in os.listdir(ruta) if f.lower().endswith('.png'))
+    return [premul(Image.open(os.path.join(ruta, f))) for f in fs]
 
 def cuadros(ruta):
     im = Image.open(ruta).convert('RGBA'); w, h = im.size[0] // 12, im.size[1] // 6; out = []
@@ -60,14 +80,20 @@ def warp(img, fl): return cv2.remap(img, GX + fl[..., 0], GY + fl[..., 1], cv2.I
 
 class Objeto:
     def __init__(s, n):
-        s.fr = cuadros(hojas[n]); s.g = [guia(x) for x in s.fr]; s.f0 = frente[n]; s.cache = {}
+        s.vaiven = n in carpetas
+        s.fr = cuadros_carpeta(carpetas[n]) if s.vaiven else cuadros(hojas[n])
+        s.N = len(s.fr); s.R = rango[n]
+        s.g = [guia(x) for x in s.fr]; s.f0 = frente[n]; s.cache = {}
+        if s.vaiven and a.amp > s.R + 1e-6: sys.exit(f'{n}: --amp {a.amp} pasa el rango renderizado ±{s.R}°')
     def par(s, i):
         if i not in s.cache:
-            j = (i + 1) % 72; s.cache[i] = (flujo(s.g[i], s.g[j]), flujo(s.g[j], s.g[i]))
+            j = (i + 1) % s.N; s.cache[i] = (flujo(s.g[i], s.g[j]), flujo(s.g[j], s.g[i]))
         return s.cache[i]
     def en(s, grados):
-        p = s.f0 + grados / 5.0; i = math.floor(p); t = p - i; i %= 72
-        A, B = s.fr[i], s.fr[(i + 1) % 72]
+        if s.vaiven: p = (grados + s.R) / (2 * s.R) * (s.N - 1); p = min(max(p, 0), s.N - 1 - 1e-6)
+        else: p = s.f0 + grados / 5.0
+        i = math.floor(p); t = p - i; i %= s.N
+        A, B = s.fr[i], s.fr[(i + 1) % s.N]
         if t < 1e-4: o = A
         elif t > 1 - 1e-4: o = B
         else:

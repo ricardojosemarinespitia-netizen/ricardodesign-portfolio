@@ -1,0 +1,35 @@
+/* #dispositivos v5 (17 dic 2026): portátil, tablet y celular son fotos de Blender (assets/_efectos/blender/dispositivos_v5).
+   Capas: sombra, cuerpo, pantalla (DOM vivo calzado a las 4 esquinas por js/pantallas.js con matrix3d) y reflejo del vidrio encima.
+   Se inyecta al final de css/dispositivos.min.css con node scripts/dispositivos2.mjs. */
+.dv--foto .dv__sombra,.dv--foto .dv__foto,.dv--foto .dv__reflejo{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.dv--foto .dv__sombra img,.dv--foto .dv__foto img,.dv--foto .dv__reflejo img{display:block;width:100%;height:100%}
+.dv--foto .dv__sombra{z-index:0}
+.dv--foto .dv__foto{z-index:1}
+.dv--foto .dv__lienzo{z-index:2;perspective:none}
+.dv--foto .dv__reflejo{z-index:3}
+.dv--foto .dv__pant{position:absolute;z-index:2;left:0;top:0;width:calc(var(--pt) * var(--sw));aspect-ratio:var(--sw) / var(--sh);transform-origin:0 0;border-radius:var(--rpant,0);box-shadow:none;background:#0b0b0b;pointer-events:auto}
+.dv--foto .dv__vidrio{border-radius:var(--rpant,0);clip-path:inset(0 round var(--rpant,0))}
+.dv--foto .dv__brillo,.dv--foto .dv__barre,.dv--foto .dv__piso{display:none}
+/* la imagen quieta de la demo queda debajo del iframe: la pantalla nunca se ve vacía mientras carga */
+.dv--foto .dv__recorre .dv__demo-quieto{display:block;z-index:0}
+.dv--foto .dv__demo{z-index:1}
+/* portátil: la apertura de 22 cuadros es la del modelo nuevo (dispositivos_v5/apertura; el último cuadro calza con la foto);
+   el mac 3D en vivo (rd3d mac3d) es del modelo viejo y no se arma con data-foto (parche en js/dispositivos.min.js).
+   El contenido de pantalla queda visible apenas la tapa termina de abrir (antes aparecía con retraso y se veía vacía). */
+.dv--mac.dv--foto{--W:1919}
+.dv--mac.dv--foto .dv__flota{aspect-ratio:1280 / 1195}
+.dv--mac.dv--foto .dv__reflejo{transition:opacity .25s}
+.dv--mac.dv--foto.abriendo .dv__reflejo,.dv--mac.dv--foto.abriendo .dv__sombra{visibility:hidden}
+.escena__mac[data-foto] .dv__vidrio{opacity:1!important}
+/* tablet (siempre horizontal) y celular */
+.dv--foto .dv__cuerpo{padding:0;border-radius:0;background:none;box-shadow:none}
+.dv--foto .dv__cuerpo:before,.dv--foto .dv__cuerpo:after,.dv--foto .dv__btn,.dv--foto .dv__camara,.dv--foto .dv__isla{display:none}
+.dv--iphone.dv--foto{--W:980}
+.dv--iphone.dv--foto .dv__cuerpo{aspect-ratio:900 / 1000}
+.dv--ipad.dv--h.dv--foto{--W:1620}
+.dv--ipad.dv--h.dv--foto .dv__cuerpo{aspect-ratio:900 / 740}
+.escena__iphone.dv--foto{--w:28.3cqw}
+.escena__ipad--h.dv--foto{--w:34.3cqw}
+.escena__ipad--v{display:none!important}
+html.quieto .escena__ipad--h,html:not(.js) .escena__ipad--h{opacity:1;visibility:visible}
+@media(max-width:560px){.escena__iphone.dv--foto{--w:34cqw}.escena__ipad--h.dv--foto{--w:37.8cqw}}
